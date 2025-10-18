@@ -1,0 +1,81 @@
+<div class="container" style="margin-top:20px">
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addNoteModal">Add note  <i class="bi bi-plus-square"></i></button>
+
+    <div class="row">
+        <div class="col-md-4" *ngFor="let note of notesdata">
+        <div class="card card-body">
+          <h6>{{note.id}}</h6>
+            <h5>{{note.note_title}}</h5>
+            <p class="text-muted">{{note.note_dec}}</p>
+
+            <div class="d-flex align-items-center">
+                <span class="mx-2">
+                  <i class="bi-pen" data-bs-toggle="modal" data-bs-target="#editNoteModal" (click)="getalldetails(note)"></i>
+                </span>
+                <span class="mx-2">
+                  <i class="bi-trash" (click)="deletenote(note)"></i>
+                </span>
+            </div>
+         </div>
+        </div>
+    </div>
+
+
+
+<!--Add daily notes-->
+    <div class="modal fade" id="addNoteModal" >
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h1 class="modal-title fs-5" >New  </h1>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <form [formGroup]="noteform">
+                <div class="mb-3">
+                  <label class="col-form-label">Title:</label>
+                  <input type="text" class="form-control" formControlName="title">
+                </div>
+                <div class="mb-3">
+                  <label class="col-form-label">Description:</label>
+                  <textarea class="form-control" formControlName="description"></textarea>
+                </div>
+              </form>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-primary" (click)="addnote()" [disabled]="noteform.invalid">Submit</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+<!--edit daily notes-->
+    <div class="modal fade" id="editNoteModal">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h1 class="modal-title fs-5">Edit data   </h1>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              <form [formGroup]="editform">
+                <div class="mb-3">
+                  <label  class="col-form-label" >Title:</label>
+                  <input type="text" class="form-control" id="recipient-name" formControlName="edittitle" [value]="notedetails?.note_title">
+                </div>
+                <div class="mb-3">
+                  <label  class="col-form-label" >Description</label>
+                  <textarea class="form-control" id="message-text"  formControlName="editdes" [value]="notedetails?.note_dec"></textarea>
+                </div>
+              </form>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-primary" (click)="updatenote(notesdata)">update data</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+</div>

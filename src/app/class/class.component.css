@@ -1,0 +1,22 @@
+.working {
+    background-color:grey;
+    border: 6px solid rgb(85, 206, 233);
+    border-style:solid;
+    text-align: center;
+}
+.notworking{
+    background-color: black;
+    color: rgb(206, 19, 19);
+    border: 10px burlywood;
+    border-style:groove;
+    text-align:center;
+}
+h1{
+    background-color: bisque;
+    color:black;
+    border-color: crimson;
+    border-style:dotted;
+    text-align: center;
+
+
+}

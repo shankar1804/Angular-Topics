@@ -1,0 +1,36 @@
+
+<!-- <br/>
+<div>Tenant/Device time zone: <strong>{{ selectedTz }}</strong></div> -->
+
+<br/>
+
+<div>Date displayed in: <strong>{{ selectedTz }}</strong></div>
+<br>
+<div>Unformated: <strong>{{ tzDate }}</strong></div>  <br/>
+  <div>UTC Date: <strong>{{ utcDate }}</strong></div>
+  <pre>
+    
+  
+</pre>
+<!-- <div>
+  <form #f="ngForm">
+    <div class="form-group">
+      <label>Select tenant/device time zone: </label>
+      <input name="timeZone" [ngModel]="selectedTz" type="text" (ngModelChange)="timeZoneChanged($event)">
+       
+     <span> {{ tzNames.length }}</span>
+    </div>
+  </form>
+</div> -->
+<div>
+  <form #f="ngForm">
+    <div class="form-group">
+      <label>Select tenant/device time zone: </label>
+      <select name="timeZone" [ngModel]="selectedTz" (ngModelChange)="timeZoneChanged($event)">
+        <option *ngFor="let tz of tzNames" [value]="tz">
+          {{ tz }}
+        </option>
+      </select><span> {{ tzNames.length }}</span>
+    </div>
+  </form>
+</div>

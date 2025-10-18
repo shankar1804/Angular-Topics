@@ -1,0 +1,34 @@
+<pre></pre>
+<div class="container">
+
+    <div class="navbar navbar-dark bg-info">
+        <h3>Employee list</h3>
+
+        <table class="table" style="text-align:center;">
+            <thead class="thead-light">
+                <tr>
+                    <th>Name</th>
+                    <th>Height</th>
+                    <th>Mass</th>
+                    <th>Hair color</th>
+                    <th>skin_color</th>
+                    <th>Eye_color</th>
+                    <th>Birth_year</th>
+                    <th>Gender</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let use of map">
+                    <td>{{use.name}}</td>
+                    <td>{{use.height}}</td>
+                    <td>{{use.mass}}</td>
+                    <td>{{use.hair_color}}</td>
+                    <td>{{use.skin_color}}</td>
+                    <td>{{use.eye_color}}</td>
+                    <td>{{use.birth_year}}</td>
+                    <td>{{use.gender}}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

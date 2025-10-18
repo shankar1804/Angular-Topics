@@ -1,0 +1,16 @@
+tr {
+    color: blue;
+    align-self:center;
+}
+h1{
+    color: brown;
+    font: lighter;
+   
+}
+table{
+    margin: 10px;
+    text-align: center;
+}
+div{
+    text-align: center;
+}

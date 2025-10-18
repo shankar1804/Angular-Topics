@@ -1,0 +1,16 @@
+<pre></pre>
+
+
+<div><h6>Enter the number</h6><input type="number"[(ngModel)]="a"></div><br>
+<div><h6>Enter the number</h6><input type="number"[(ngModel)]="b"></div><br>
+<div><h6>Enter the Arthmetic operater</h6>  <input class="e-input" type="text"[(ngModel)]="ao"></div>
+
+<pre></pre>
+
+<div [ngSwitch] ="ao">
+    <h1 *ngSwitchCase=" '+' ">{{a}}+ {{b}}={{a+b}}</h1>
+    <h2 *ngSwitchCase=" '-' ">{{a}}- {{b}}={{a-b}}</h2>
+    <h3 *ngSwitchCase=" '*' ">{{a}}* {{b}}={{a*b}}</h3>
+    <h4 *ngSwitchCase=" '/' ">{{a}}/ {{b}}={{a/b}}</h4><pre></pre>
+    <h5 *ngSwitchDefault=" '' ">Enter all values above perfecly</h5>
+</div>

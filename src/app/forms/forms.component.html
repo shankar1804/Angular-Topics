@@ -1,0 +1,41 @@
+<div>
+
+<form #userform="ngForm" (ngSubmit)="onsubmit()">
+    <h1>Enrolement Forms</h1>
+<h4>Name:</h4> <input type="text" placeholder="Enter the Name"  [(ngModel)]="usermodel.Name" name="Name" required #name="ngModel" class="form-control" [class.is-invalid]="name.invalid && name.touched" >
+<small class="text-danger" [class.d-none]="name.valid||name.untouched">The field name is required</small>
+
+<pre></pre>
+
+<h4>Email:</h4> <input type="email" placeholder="Enter the email ID"  name="email" required #email="ngModel" [class.is-invalid]="email.invalid && email.touched" [(ngModel)]="usermodel.email" class="form-control">
+<small class="text-danger" [class.d-none]="email.valid||email.untouched">Don't u have an Email</small>
+<pre></pre>
+<div class="form-group">
+<h4>phone:</h4><input type="text" pattern ="^\d{10}$" required placeholder="Enter the phone number" name="phone" [(ngModel)]="usermodel.phone" #phone="ngModel" class="form-control" [class.is-invalid]="phone.invalid&&phone.touched" maxlength="10" >
+ <small class="text-danger" [class.d-none]="phone.valid||phone.untouched">phone number must be 10 digits</small>
+ <!-- <div *ngIf="phone.errors && (phone.invalid||phone.touched)">
+    <small class="text-danger" *ngIf="phone.hasError('pattern')">phone number must have 10 numbers</small>
+    <small class="text-danger" *ngIf="phone.hasError('required')">phone number kavali</small>
+ </div> -->
+</div>
+<pre></pre>
+
+
+<h4>select the topic:</h4> <select name ="Topic"  [(ngModel)]="usermodel.topic" required #topic="ngModel"[class.is-invalid]="topic.invalid">
+   
+    <option value="">i am interested in</option>
+    <option *ngFor=" let list of lang">{{list}}</option>
+
+</select><br>
+<small class="text-danger" [class.d-none]="topic.valid||topic.untouched"> please choose a topic</small>
+<pre></pre>
+
+<h4>Time preference:</h4>
+<pre></pre>
+<input type="radio" name="timepreference" value="Morning" [(ngModel)]="usermodel.timepreference">Morning(9AM-12PM)<br>
+<input type="radio" name="timepreference"value="Evening" [(ngModel)]="usermodel.timepreference">Evening(5PM-8PM)<pre></pre>
+<input type="checkbox" name="subscribe" [(ngModel)]="usermodel.subscribe"> send me promotional offers<pre></pre>
+<!--<small class="text-danger" [class.d-none]="subscribe.valid||subscribe.untouched">select the timepreference</small>-->
+<button [disabled]="userform.form.invalid" class="btn btn-primary" type="Submit">Submit</button><pre></pre>
+</form>
+</div>

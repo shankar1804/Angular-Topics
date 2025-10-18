@@ -1,0 +1,7 @@
+marquee{
+    color:black;
+    background-color: chocolate;
+    border: 6px solid rgb(113, 3, 240);
+    font-size: 50px;
+    margin:auto;
+}
